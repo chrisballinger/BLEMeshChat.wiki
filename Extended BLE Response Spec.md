@@ -29,6 +29,11 @@ BLE GATT response packets are limited to 20 bytes in length. This protocol aims 
 |------------|------------|----------------|---------------|----------------|
 | field size | 2 bytes    | 1 byte         | 1 byte        | 16 bytes       |
 | byte index | 0-1        | 2              | 3             | 4-19           |
+
+Example Request
+
+|            | request_id | request_length | packet_number | packet_data    |
+|------------|------------|----------------|---------------|----------------|
 | example_1  | 0x0000     | 0x03           | 0x00          | data           |
 | example_2  | 0x0000     | 0x03           | 0x01          | public_key     |
 | example_3  | 0x0000     | 0x03           | 0x02          | data_signature |
