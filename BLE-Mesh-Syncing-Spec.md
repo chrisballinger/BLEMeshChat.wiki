@@ -8,17 +8,17 @@ This document describes how two BLEMeshChat clients propagate messages to one an
 
 1. Peers simultaneously scan for the BLE broadcast described above.
 
-1. When a peer establishes a connection to a Peripheral or Central device, it will wait a short time for the connection to be reciprocated. 
+1. When a peer establishes a connection to a Peripheral or Central peer, it will wait a short time for the connection to be reciprocated. 
 
-   + If the client is a Peripheral it should immediately establish a connection to the Central device as a peripheral.
+   + If the local peer is acting as a Peripheral it should immediately establish a parallel connection to its remote peer in the Central role.
 
-   + If the client is a Central it should request to read the "Identity" Characteristic as soon as possible. The client should also await connection from the peripheral device. 
+   + If the local peer is a Central it should request to read the "Identity" Characteristic as soon as possible. The local peer should also await a Peripheral connection from the remote peer. 
 
     *TODO:* Is it possible to quickly ensure the second peripheral / central link is to the expected device without additional calls to the "Identity" Characteristic? Perhaps search by Device Name set to some maximum length nonce?
 
-The peer should abandon the symmetrical connection if any of the above steps fail to occur within some short time constant.
+The local and remote peer should abandon the symmetrical connection if any of the above steps fail to occur within some short time constant.
 
-1. After A reciprocated connection is established and both peers read each other's "Identity" Characteristic, they receive the other's public key and signed alias.
+1. After a reciprocated connection is established and both peers read each other's "Identity" Characteristic, they receive the other's public key and signed alias.
 
 1. Each peer begins an extended read to the other's "Messages" Characteristic:
 
