@@ -16,7 +16,7 @@ This document describes how two BLEMeshChat clients propagate messages to one an
 
     *TODO:* Is it possible to quickly ensure the second peripheral / central link is to the expected device without additional calls to the "Identity" Characteristic? Perhaps search by Device Name set to some maximum length nonce?
 
-The local and remote peer should abandon the symmetrical connection if any of the above steps fail to occur within some short time constant.
+    The local and remote peer should abandon the symmetrical connection if any of the above steps fail to occur within some short time constant.
 
 1. After a reciprocated connection is established and both peers read each other's "Identity" Characteristic, they receive the other's public key and signed alias.
 
