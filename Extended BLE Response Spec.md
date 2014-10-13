@@ -12,8 +12,8 @@ BLE GATT response packets are limited to 20 bytes in length. This protocol aims 
 * `max_packet_size`: 20 bytes
 * `header_size`: 4 bytes
 * `packet_data_size`: 16 bytes
-* `response_data_max_length`: 16 * 251 = 4016 bytes (64 bytes reserved for message signature and sender public key)
-* `length` will always include 4 additional packets reserved for message signature and sender public key at the end of each response. Of the last 64 bytes (4 packets) of each response, the first 32 bytes (2 packets) are reserved for the sender's public key, and the final 32 bytes (2 packets) are reserved for the message signature.
+* `response_data_max_length`: 16 * 251 = 4016 bytes (64 bytes reserved for message signature)
+* `length` will always include 4 additional packets reserved for the 64-byte Ed25519 message signature at the end of each response.
 
 ## Packet Description
 
@@ -32,12 +32,12 @@ BLE GATT response packets are limited to 20 bytes in length. This protocol aims 
 
 ## Example Response
 
-Notice how 16 bytes of data is encapsulated in a 100-byte response. This overhead is reduced for larger responses due to the constant 80-byte public key and signature.
+Notice how 16 bytes of data is encapsulated in a 100-byte response. This overhead is reduced for larger responses due to the constant 80-bytes of signature.
 
 | packet #   | response_id | response_length | packet_number | packet_data    |
 |------------|-------------|-----------------|---------------|----------------|
 |      1     | 0x1234      | 0x05            | 0x00          | data           |
-|      2     | 0x1234      | 0x05            | 0x01          | public_key     |
-|      3     | 0x1234      | 0x05            | 0x02          | public_key     |
+|      2     | 0x1234      | 0x05            | 0x01          | data_signature |
+|      3     | 0x1234      | 0x05            | 0x02          | data_signature |
 |      4     | 0x1234      | 0x05            | 0x03          | data_signature | 
 |      5     | 0x1234      | 0x05            | 0x04          | data_signature | 
