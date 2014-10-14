@@ -26,6 +26,9 @@ There is a constant 105-byte overhead for each data packet comprised of `version
 * `message`: UTF-8 message body, 140 bytes
 * `reply_signature`: `signature` of message you're replying to, 64 bytes
 
+### Direct Messaging
+* `mac`: message authentication code (`crypto_box_MACBYTES` in libsodium), 32 bytes
+
 ## Identity
 
 Your identity is revealed on the first read to the identity characteristic. Your public key is your unique identifier, and the display name can be anything. Subsequent reads give other people's identities signed by your own.
@@ -64,7 +67,7 @@ Messages with an empty `message` but still containing a valid `reply_signature` 
 Convert [Ed25519 keys to Curve25519](http://doc.libsodium.org/advanced/ed25519-curve25519.html) for authenticated [asymmetric encryption](http://doc.libsodium.org/public-key_cryptography/authenticated_encryption.html). 
  
     {} denotes ciphertext encrypted to destination_public_key
-    data: [destination_public_key=32]{[message=140][reply_signature=64]}
-    full: [[version=1][timestamp=8][sender_public_key=32][message=140][destination_public_key=32]{[message=140][reply_signature=64]}][signature=64]
+    data: [destination_public_key=32][mac=32]{[message=140][reply_signature=64]}
+    full: [[version=1][timestamp=8][sender_public_key=32][destination_public_key=32][mac=32]{[message=140][reply_signature=64]}][signature=64]
 
 This example doesn't yet provide forward secrecy. The performance characteristics of a BLE-only mesh may prevent PFS from working reliably.
