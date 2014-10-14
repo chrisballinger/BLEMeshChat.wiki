@@ -8,7 +8,7 @@ All data packets follow this format:
     [[version=1][timestamp=8][sender_public_key=32][data=n]][signature=64]
     signature = sign(version + timestamp + sender_public_key + data, sender_private_key)
 
-There is a constant 105-byte overhead for each data packet comprised of `version, `timestamp`, `sender_public_key` and `signature`.
+There is a constant 105-byte overhead for each data packet comprised of `version`, `timestamp`, `sender_public_key` and `signature`.
 
 ## Definitions
 
