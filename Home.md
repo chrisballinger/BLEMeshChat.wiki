@@ -67,7 +67,11 @@ Messages with an empty `message` but still containing a valid `reply_signature` 
 Convert [Ed25519 keys to Curve25519](http://doc.libsodium.org/advanced/ed25519-curve25519.html) for authenticated [asymmetric encryption](http://doc.libsodium.org/public-key_cryptography/authenticated_encryption.html). 
  
     {} denotes ciphertext encrypted to destination_public_key
-    data: [destination_public_key=32][mac=32]{[message=140][reply_signature=64]}
-    full: [[version=1][timestamp=8][sender_public_key=32][destination_public_key=32][mac=32]{[message=140][reply_signature=64]}][signature=64]
+    data: [destination_public_key=32][mac=32]{[message=140]}[reply_signature=64]
+    full: [[version=1][timestamp=8][sender_public_key=32][destination_public_key=32][mac=32]{[message=140]}[reply_signature=64]][signature=64]
 
 This example doesn't yet provide forward secrecy. The performance characteristics of a BLE-only mesh may prevent PFS from working reliably.
+
+### Acknowledgement / Delivery Receipt
+
+When a direct message is received, a reply to the sender with an empty `message` body will be sent to acknowledge the message has reached its destination. When clients who are forwarding direct messages see there has been a `reply_signature` that matches the original message's `signature`, it should check to see if the reply's `signature` is from the correct `destination_public_key`. If it matches, the original message can be deleted and cease propagating through the network. 
