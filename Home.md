@@ -61,4 +61,10 @@ Messages with an empty `message` but still containing a valid `reply_signature` 
 
 ## Direct Messages
 
-TBD using Curve25519, most likely without any form of forward-secrecy.
+Convert [Ed25519 keys to Curve25519](http://doc.libsodium.org/advanced/ed25519-curve25519.html) for authenticated [asymmetric encryption](http://doc.libsodium.org/public-key_cryptography/authenticated_encryption.html). 
+ 
+    {} denotes ciphertext encrypted to destination_public_key
+    data: [destination_public_key=32]{[message=140][reply_signature=64]}
+    full: [[version=1][timestamp=8][sender_public_key=32][message=140][destination_public_key=32]{[message=140][reply_signature=64]}][signature=64]
+
+This example doesn't yet provide forward secrecy. The performance characteristics of a BLE-only mesh may prevent PFS from working reliably.
