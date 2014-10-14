@@ -4,8 +4,11 @@ All text fields are UTF-8 and padded with `" "` if shorter than the max length. 
 
 All data packets follow this format:
 
+    [key=#bytes]
     [[version=1][timestamp=8][sender_public_key=32][data=n]][signature=64]
     signature = sign(version + timestamp + sender_public_key + data, sender_private_key)
+
+There is a constant 105-byte overhead for each data packet comprised of `version, `timestamp`, `sender_public_key` and `signature`.
 
 ## Definitions
 
@@ -16,7 +19,6 @@ All data packets follow this format:
 * `sender_public_key`: Your 256-bit Ed25519 public key, 32 bytes
 * `sender_private_key`: Your 512-bit Ed25519 private key, 64 bytes
 
-
 ### Identity
 * `display_name`: desired nickname, 35 bytes
 
@@ -26,27 +28,37 @@ All data packets follow this format:
 
 ## Identity
 
-Your identity is revealed on the first read to the identity characteristic. Subsequent reads give other people's identities signed by your own.
+Your identity is revealed on the first read to the identity characteristic. Your public key is your unique identifier, and the display name can be anything. Subsequent reads give other people's identities signed by your own.
 
 ### Your Identity (140-bytes):
 
-    [[version=1][timestamp=8][sender_public_key=32][display_name=35]][signature=64]
+    data: [display_name=35]
+    full: [[version=1][timestamp=8][sender_public_key=32][display_name=35]][signature=64]
 
 ### Propagated Identities (245-bytes):
 
-    [[version=1][timestamp=8][sender_public_key=32][others_identity=140]][signature=64]
+    data: [others_identity=140]
+    full: [[version=1][timestamp=8][sender_public_key=32][others_identity=140]][signature=64]
 
 ## Public Messages
 
-If message is less than 140 characters, pad with `" "`. Messages without a reply can pad `reply_signature` with null bytes. 
+All public messages flowing over the network will have the following format. They are uniquely identified by their signature.
 
-`[[message=140][timestamp=8][reply_signature=64]][signature=64]`
+    data: [message=140][reply_signature=64]]
+    full: [[version=1][timestamp=8][sender_public_key=32][message=140][reply_signature=64]][signature=64]
 
-`signature = sign(display_name + timestamp + reply_signature)`
+### Broadcast
 
-### Public Replies
-`[[message=140][timestamp=8][original_signature=64]][signature=64][public_key=32]`
+Messages with valid `message` but empty `reply_signature` are considered general broadcast.
+
+### Replies
+
+Messages with both `message` and `reply_signature` are considered replies to the original message.
+
+### Upvote/Repost
+
+Messages with an empty `message` but still containing a valid `reply_signature` are considered upvotes/reposts.
 
 ## Direct Messages
 
-TBD
+TBD using Curve25519, most likely without any form of forward-secrecy.
