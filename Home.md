@@ -2,6 +2,11 @@
 
 All text fields are UTF-8 and padded with `" "` if shorter than the max length. All protocol data is always versioned, timestamped and signed in its entirety by your public key. For version 1, all data after the version byte is compressed with zlib before being sent over the wire.
 
+All data packets follow this format:
+
+    [[version=1][timestamp=8][sender_public_key=32][data=n]][signature=64]
+    signature = sign(version + timestamp + sender_public_key + data, sender_private_key)
+
 ## Definitions
 
 ### Global
@@ -9,6 +14,8 @@ All text fields are UTF-8 and padded with `" "` if shorter than the max length. 
 * `timestamp`: Current 64-bit Unix timestamp, 8 bytes
 * `signature`: 512-bit Ed25519 signature, 64 bytes
 * `sender_public_key`: Your 256-bit Ed25519 public key, 32 bytes
+* `sender_private_key`: Your 512-bit Ed25519 private key, 64 bytes
+
 
 ### Identity
 * `display_name`: desired nickname, 35 bytes
@@ -21,12 +28,13 @@ All text fields are UTF-8 and padded with `" "` if shorter than the max length. 
 
 Your identity is revealed on the first read to the identity characteristic. Subsequent reads give other people's identities signed by your own.
 
-Your Identity (140-bytes):
+### Your Identity (140-bytes):
+
     [[version=1][timestamp=8][sender_public_key=32][display_name=35]][signature=64]
 
-Propagated Identities (245-bytes):
-    [[version=1][timestamp=8][sender_public_key=32][others_identity=140]][signature=64]
+### Propagated Identities (245-bytes):
 
+    [[version=1][timestamp=8][sender_public_key=32][others_identity=140]][signature=64]
 
 ## Public Messages
 
