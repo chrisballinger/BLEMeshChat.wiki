@@ -1,6 +1,6 @@
 # Bluetooth LE Mesh Chat Spec
 
-All text fields are UTF-8 and padded with `" "` if shorter than the max length. All protocol data is always versioned, timestamped and signed in its entirety by your public key. For version 1, all data after the version byte is compressed with zlib before being sent over the wire.
+All text fields are UTF-8 and padded with `" "` if shorter than the max length. All protocol data is always versioned, timestamped and signed in its entirety by your private key. For version 1, all data after the version byte is compressed with zlib before being sent over the wire.
 
 All data packets follow this format:
 
